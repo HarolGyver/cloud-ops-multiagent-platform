@@ -1,0 +1,41 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases & ADK runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+.adk/
+logs/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

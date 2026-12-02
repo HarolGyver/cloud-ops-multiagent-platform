@@ -1,0 +1,47 @@
+{
+  "eval_set_id": "cloud_ops_multiagent_handoff_v1",
+  "name": "Cloud Ops Multi-Agent Handoff & Governance Evaluation",
+  "description": "Avalia roteamento inicial, governança FinOps de recursos ociosos e handoff para Capacidade SRE.",
+  "eval_cases": [
+    {
+      "eval_id": "kube_news_finops_anomaly_and_idle_governance",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "parts": [{ "text": "Como está o custo do serviço kube-news?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "O custo mensal do kube-news subiu de US$ 657 em setembro para US$ 1.908 em outubro devido ao node pool gpu-staging ocioso (US$ 1.240/mês). Esse recurso foi planejado e ainda está em uso?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": { "agent_name": "finops_specialist" }
+              },
+              {
+                "name": "custos_por_servico",
+                "args": { "projeto": "kube-news" }
+              },
+              {
+                "name": "recursos_ociosos",
+                "args": { "projeto": "kube-news" }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cloud_ops_multiagent_platform",
+        "user_id": "eval-user"
+      }
+    }
+  ]
+}

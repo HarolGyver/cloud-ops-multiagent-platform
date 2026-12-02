@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-ops-multiagent-platform"
+version = "1.0.0"
+description = "Enterprise-grade Cloud Platform Operations multi-agent system built with Google ADK, structured observability, security guardrails, and free-tier API integrations."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Cloud Platform Engineering" },
+]
+keywords = ["google-adk", "multi-agent", "aiops", "finops", "sre", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "google-adk>=1.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.28.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "aiosqlite>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[project.scripts]
+cloud-ops-cli = "cloud_ops_agents.cli:main"
+cloud-ops-api = "cloud_ops_agents.api.app:run_server"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers -m 'not live'"
+markers = [
+    "unit: Fast isolated unit tests with no external I/O.",
+    "integration: Multi-component integration tests using ADK Runner with deterministic mock models.",
+    "live: End-to-end tests requiring a live GOOGLE_API_KEY (Gemini Free Tier) and network access.",
+]
+
+[tool.coverage.run]
+source = ["src/cloud_ops_agents"]
+branch = true
+omit = [
+    "src/cloud_ops_agents/cli.py",
+]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@abstractmethod",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "agents"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "S",    # flake8-bandit (security)
+    "ASYNC",
+]
+ignore = [
+    "E501",  # line length managed by ruff format; allows readable multi-line prompts
+    "S101",  # assert allowed in tests (handled via per-file-ignores too)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cloud_ops_agents", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"

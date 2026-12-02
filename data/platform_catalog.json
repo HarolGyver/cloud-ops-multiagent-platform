@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "catalog_version": "2026.10",
+    "currency": "USD",
+    "default_rps_per_replica": 50
+  },
+  "projects": {
+    "kube-news": {
+      "display_name": "Kube News Portal",
+      "owner_team": "media-platform",
+      "tier": "tier-1",
+      "region": "us-central1",
+      "rps_per_replica": 50,
+      "costs": {
+        "2026-08": { "compute": 410.0, "banco": 180.0, "gpu": 0.0, "rede": 45.0 },
+        "2026-09": { "compute": 425.0, "banco": 185.0, "gpu": 0.0, "rede": 47.0 },
+        "2026-10": { "compute": 430.0, "banco": 190.0, "gpu": 1240.0, "rede": 48.0 }
+      },
+      "idle_resources": [
+        {
+          "recurso": "node pool gpu-staging (2 nós)",
+          "ambiente": "staging",
+          "custo_mensal": 1240.0,
+          "uso_medio_cpu": "2%",
+          "criado_em": "2026-10-03"
+        }
+      ],
+      "current_usage": {
+        "replicas": 3,
+        "hpa_max": 6,
+        "requisicoes_por_segundo": 120,
+        "cpu_por_replica": "62%",
+        "memoria_por_replica": "71%",
+        "conexoes_banco_em_uso": 70,
+        "conexoes_banco_max": 100
+      },
+      "historical_peak": {
+        "evento": "campanha de junho",
+        "requisicoes_por_segundo": 260,
+        "replicas_usadas": 6,
+        "pico_cpu": "89%",
+        "pico_memoria": "84%"
+      },
+      "slo": {
+        "target_availability_pct": 99.9,
+        "current_30d_availability_pct": 99.94,
+        "error_budget_remaining_pct": 60.0,
+        "p95_latency_ms": 185,
+        "recent_incidents": [
+          {
+            "id": "INC-2026-104",
+            "date": "2026-10-12",
+            "severity": "SEV-3",
+            "summary": "Saturação temporária de conexões no pool PostgreSQL durante picos editoriais.",
+            "resolved": true
+          }
+        ]
+      }
+    },
+    "encontros-tech": {
+      "display_name": "Encontros Tech Hub",
+      "owner_team": "community-engineering",
+      "tier": "tier-2",
+      "region": "us-east1",
+      "rps_per_replica": 50,
+      "costs": {
+        "2026-08": { "compute": 220.0, "banco": 95.0, "gpu": 0.0, "rede": 20.0 },
+        "2026-09": { "compute": 225.0, "banco": 95.0, "gpu": 0.0, "rede": 21.0 },
+        "2026-10": { "compute": 230.0, "banco": 98.0, "gpu": 0.0, "rede": 22.0 }
+      },
+      "idle_resources": [],
+      "current_usage": {
+        "replicas": 2,
+        "hpa_max": 8,
+        "requisicoes_por_segundo": 40,
+        "cpu_por_replica": "35%",
+        "memoria_por_replica": "42%",
+        "conexoes_banco_em_uso": 20,
+        "conexoes_banco_max": 100
+      },
+      "historical_peak": {
+        "evento": "inscrições do meetup anual",
+        "requisicoes_por_segundo": 90,
+        "replicas_usadas": 3,
+        "pico_cpu": "64%",
+        "pico_memoria": "58%"
+      },
+      "slo": {
+        "target_availability_pct": 99.5,
+        "current_30d_availability_pct": 99.98,
+        "error_budget_remaining_pct": 96.0,
+        "p95_latency_ms": 92,
+        "recent_incidents": []
+      }
+    },
+    "checkout-api": {
+      "display_name": "Core Checkout API",
+      "owner_team": "commerce-core",
+      "tier": "tier-0",
+      "region": "southamerica-east1",
+      "rps_per_replica": 80,
+      "costs": {
+        "2026-08": { "compute": 1820.0, "banco": 940.0, "gpu": 0.0, "rede": 210.0 },
+        "2026-09": { "compute": 1910.0, "banco": 960.0, "gpu": 0.0, "rede": 225.0 },
+        "2026-10": { "compute": 2480.0, "banco": 990.0, "gpu": 0.0, "rede": 260.0 }
+      },
+      "idle_resources": [
+        {
+          "recurso": "cluster canary-loadtest (4 nós c3-standard-8)",
+          "ambiente": "qa",
+          "custo_mensal": 540.0,
+          "uso_medio_cpu": "4%",
+          "criado_em": "2026-10-08"
+        }
+      ],
+      "current_usage": {
+        "replicas": 8,
+        "hpa_max": 16,
+        "requisicoes_por_segundo": 520,
+        "cpu_por_replica": "68%",
+        "memoria_por_replica": "74%",
+        "conexoes_banco_em_uso": 160,
+        "conexoes_banco_max": 250
+      },
+      "historical_peak": {
+        "evento": "Black Friday 2025",
+        "requisicoes_por_segundo": 1480,
+        "replicas_usadas": 16,
+        "pico_cpu": "93%",
+        "pico_memoria": "88%"
+      },
+      "slo": {
+        "target_availability_pct": 99.99,
+        "current_30d_availability_pct": 99.97,
+        "error_budget_remaining_pct": 18.0,
+        "p95_latency_ms": 210,
+        "recent_incidents": [
+          {
+            "id": "INC-2026-119",
+            "date": "2026-10-21",
+            "severity": "SEV-2",
+            "summary": "Aumento de latência p95 por throttling no gateway de pagamento externo.",
+            "resolved": true
+          }
+        ]
+      }
+    },
+    "payments-worker": {
+      "display_name": "Async Payments Worker",
+      "owner_team": "fintech-ledger",
+      "tier": "tier-1",
+      "region": "southamerica-east1",
+      "rps_per_replica": 60,
+      "costs": {
+        "2026-08": { "compute": 680.0, "banco": 420.0, "gpu": 0.0, "rede": 65.0 },
+        "2026-09": { "compute": 695.0, "banco": 430.0, "gpu": 0.0, "rede": 68.0 },
+        "2026-10": { "compute": 710.0, "banco": 435.0, "gpu": 0.0, "rede": 70.0 }
+      },
+      "idle_resources": [
+        {
+          "recurso": "disco persistente ssd-backup-legado (2 TB não anexado)",
+          "ambiente": "production",
+          "custo_mensal": 340.0,
+          "uso_medio_cpu": "0%",
+          "criado_em": "2026-07-19"
+        }
+      ],
+      "current_usage": {
+        "replicas": 4,
+        "hpa_max": 12,
+        "requisicoes_por_segundo": 190,
+        "cpu_por_replica": "49%",
+        "memoria_por_replica": "61%",
+        "conexoes_banco_em_uso": 85,
+        "conexoes_banco_max": 180
+      },
+      "historical_peak": {
+        "evento": "fechamento folha mensal",
+        "requisicoes_por_segundo": 510,
+        "replicas_usadas": 9,
+        "pico_cpu": "79%",
+        "pico_memoria": "76%"
+      },
+      "slo": {
+        "target_availability_pct": 99.95,
+        "current_30d_availability_pct": 99.96,
+        "error_budget_remaining_pct": 82.0,
+        "p95_latency_ms": 140,
+        "recent_incidents": []
+      }
+    }
+  }
+}
