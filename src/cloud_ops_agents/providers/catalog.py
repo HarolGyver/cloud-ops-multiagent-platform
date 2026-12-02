@@ -20,6 +20,10 @@ class LocalCatalogProvider:
     def __init__(self, catalog_path: Path | None = None) -> None:
         self._catalog_path = (catalog_path or DEFAULT_CATALOG_PATH).resolve()
         self._services: dict[str, ServiceProfile] = self._load_catalog(self._catalog_path)
+        self._aliases: dict[str, str] = {}
+        for project_id, service in self._services.items():
+            for alias in service.aliases:
+                self._aliases[alias.strip().lower()] = project_id
 
     @staticmethod
     def _load_catalog(path: Path) -> dict[str, ServiceProfile]:
@@ -48,7 +52,8 @@ class LocalCatalogProvider:
 
     def get_service(self, project_id: str) -> ServiceProfile:
         normalized = project_id.strip().lower()
-        service = self._services.get(normalized)
+        canonical_id = self._aliases.get(normalized, normalized)
+        service = self._services.get(canonical_id)
         if service is None:
             raise ProjectNotFoundError(normalized, self.list_projects())
         return service

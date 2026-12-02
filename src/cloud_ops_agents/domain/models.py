@@ -75,6 +75,7 @@ class ServiceProfile(BaseModel):
 
     project_id: str
     display_name: str
+    aliases: list[str] = Field(default_factory=list)
     owner_team: str
     tier: str
     region: str

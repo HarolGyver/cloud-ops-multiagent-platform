@@ -12,9 +12,9 @@ from cloud_ops_agents.core.guardrails import InputGuardrail, OutputGuardrail, TT
 @pytest.mark.unit
 def test_input_guardrail_allows_legitimate_query_and_strips_control_chars() -> None:
     guard = InputGuardrail(max_chars=200)
-    result = guard.evaluate("Como está o custo do serviço kube-news?\x00\x07")
+    result = guard.evaluate("Como está o custo do serviço gatoflix-admin-catalogo?\x00\x07")
     assert result.allowed is True
-    assert result.sanitized_text == "Como está o custo do serviço kube-news?"
+    assert result.sanitized_text == "Como está o custo do serviço gatoflix-admin-catalogo?"
 
 
 @pytest.mark.unit

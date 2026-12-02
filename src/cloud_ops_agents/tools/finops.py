@@ -38,7 +38,8 @@ def create_finops_tools(
         """Retorna o custo mensal em dólares (USD) por serviço nos últimos meses e a variação MoM.
 
         Args:
-            projeto: Identificador do projeto (ex: kube-news, encontros-tech, checkout-api).
+            projeto: Identificador do microsserviço GatoFlix (ex: gatoflix-admin-catalogo,
+                gatoflix-streaming-api, gatoflix-video-encoder, gatoflix-auth-assinaturas).
         """
         try:
             service = data_provider.get_service(projeto)

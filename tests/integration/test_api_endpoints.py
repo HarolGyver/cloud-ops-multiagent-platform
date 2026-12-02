@@ -84,7 +84,7 @@ async def test_fastapi_endpoints_security_headers_auth_and_rate_limit(
             json={
                 "user_id": "eng-01",
                 "session_id": "sess-api-01",
-                "message": "Qual o custo do kube-news?",
+                "message": "Qual o custo do gatoflix-admin-catalogo?",
             },
         )
         assert ok_resp.status_code == 200

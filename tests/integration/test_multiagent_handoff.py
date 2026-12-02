@@ -1,4 +1,4 @@
-"""Integration tests verifying real Google ADK Runner multi-agent handoff trajectories."""
+"""Integration tests verifying real Google ADK Runner multi-agent handoff trajectories for GatoFlix."""
 
 from __future__ import annotations
 
@@ -38,11 +38,12 @@ async def test_full_five_turn_multiagent_handoff_trajectory(
         responses=[
             # Turn 1: Triage transfers to FinOps -> FinOps calls custos_por_servico & recursos_ociosos
             make_tool_call_response("transfer_to_agent", {"agent_name": AGENT_FINOPS}),
-            make_tool_call_response("custos_por_servico", {"projeto": "kube-news"}),
-            make_tool_call_response("recursos_ociosos", {"projeto": "kube-news"}),
+            make_tool_call_response("custos_por_servico", {"projeto": "gatoflix-admin-catalogo"}),
+            make_tool_call_response("recursos_ociosos", {"projeto": "gatoflix-admin-catalogo"}),
             make_text_response(
-                "O custo do kube-news saltou para US$ 1.908 em outubro devido ao node pool "
-                "gpu-staging ocioso (US$ 1.240/mês). Esse recurso foi planejado e ainda está em uso?"
+                "O custo do gatoflix-admin-catalogo saltou para US$ 1.908 em outubro devido ao "
+                "node pool gpu-media-preview-staging ocioso (US$ 1.240/mês). Esse recurso foi "
+                "planejado e ainda está em uso?"
             ),
             # Turn 2: FinOps remains active -> converts idle waste to BRL via free FX tool
             make_tool_call_response(
@@ -51,26 +52,33 @@ async def test_full_five_turn_multiagent_handoff_trajectory(
             make_text_response("US$ 1.240 equivalem a aproximadamente R$ 7.130,00."),
             # Turn 3: Topic shifts to CPU/memory peaks -> FinOps transfers to Capacity SRE
             make_tool_call_response("transfer_to_agent", {"agent_name": AGENT_CAPACITY}),
-            make_tool_call_response("historico_pico", {"projeto": "kube-news"}),
+            make_tool_call_response("historico_pico", {"projeto": "gatoflix-admin-catalogo"}),
             make_tool_call_response(
-                "projetar_capacidade", {"projeto": "kube-news", "multiplicador": 3.0}
+                "projetar_capacidade",
+                {"projeto": "gatoflix-admin-catalogo", "multiplicador": 3.0},
             ),
             make_text_response(
                 "O pico histórico foi 260 RPS (CPU 89%, memória 84%). Para 3x de tráfego (360 RPS), "
-                "há gargalos no HPA (máx 6, precisa de 8) e banco (máx 100, precisa de 210)."
+                "há gargalos no HPA (máx 6, precisa de 8) e banco MySQL (máx 100, precisa de 210)."
             ),
             # Turn 4: Topic returns to cost optimization -> Capacity transfers back to FinOps
             make_tool_call_response("transfer_to_agent", {"agent_name": AGENT_FINOPS}),
-            make_tool_call_response("analisar_otimizacao_custos", {"projeto": "kube-news"}),
+            make_tool_call_response(
+                "analisar_otimizacao_custos", {"projeto": "gatoflix-admin-catalogo"}
+            ),
             make_text_response(
-                "Removendo o gpu-staging ocioso (após sua confirmação), você economiza US$ 1.240/mês."
+                "Removendo o gpu-media-preview-staging ocioso (após sua confirmação), você "
+                "economiza US$ 1.240/mês."
             ),
             # Turn 5: Topic shifts to SLO & GCP status -> FinOps transfers to Reliability
             make_tool_call_response("transfer_to_agent", {"agent_name": AGENT_RELIABILITY}),
-            make_tool_call_response("consultar_slo_servico", {"projeto": "kube-news"}),
+            make_tool_call_response(
+                "consultar_slo_servico", {"projeto": "gatoflix-admin-catalogo"}
+            ),
             make_tool_call_response("verificar_status_nuvem_publica", {"provedor": "gcp"}),
             make_text_response(
-                "O SLO do kube-news está saudável (60% de error budget restante) e consultamos o status GCP."
+                "O SLO do gatoflix-admin-catalogo está saudável (60% de error budget restante) "
+                "e consultamos o status GCP."
             ),
         ]
     )
@@ -89,13 +97,13 @@ async def test_full_five_turn_multiagent_handoff_trajectory(
         t1 = await orchestrator.send_message(
             user_id="eng-1",
             session_id="sess-handoff-01",
-            message="Como está o custo do serviço kube-news?",
+            message="Como está o custo do serviço gatoflix-admin-catalogo?",
         )
         assert t1.active_agent == AGENT_FINOPS
         assert any(h.from_agent == AGENT_TRIAGE and h.to_agent == AGENT_FINOPS for h in t1.handoffs)
         assert "custos_por_servico" in [c.tool_name for c in t1.tool_calls]
         assert "recursos_ociosos" in [c.tool_name for c in t1.tool_calls]
-        assert "gpu-staging" in t1.response_text
+        assert "gpu-media-preview-staging" in t1.response_text
 
         # Turn 2: Stays on FinOps
         t2 = await orchestrator.send_message(
@@ -135,7 +143,7 @@ async def test_full_five_turn_multiagent_handoff_trajectory(
         t5 = await orchestrator.send_message(
             user_id="eng-1",
             session_id="sess-handoff-01",
-            message="Como está o SLO do kube-news e o status público do GCP?",
+            message="Como está o SLO do gatoflix-admin-catalogo e o status público do GCP?",
         )
         assert t5.active_agent == AGENT_RELIABILITY
         assert any(
@@ -206,7 +214,8 @@ async def test_transient_rate_limit_error_is_retried_and_recovers(
         responses=[
             RuntimeError("429 RESOURCE_EXHAUSTED: Free tier quota temporarily exceeded"),
             make_text_response(
-                "Qual projeto você gostaria de analisar: kube-news ou checkout-api?"
+                "Qual serviço do GatoFlix você gostaria de analisar: "
+                "gatoflix-admin-catalogo ou gatoflix-streaming-api?"
             ),
         ]
     )
@@ -222,9 +231,9 @@ async def test_transient_rate_limit_error_is_retried_and_recovers(
         res = await orchestrator.send_message(
             user_id="eng-3",
             session_id="sess-retry-01",
-            message="Preciso de ajuda com minha aplicação.",
+            message="Preciso de ajuda com minha aplicação GatoFlix.",
         )
-        assert "kube-news" in res.response_text
+        assert "gatoflix-admin-catalogo" in res.response_text
         assert metrics_registry.get_counter("cloud_ops_llm_retries_total") == 1
     finally:
         await orchestrator.close()

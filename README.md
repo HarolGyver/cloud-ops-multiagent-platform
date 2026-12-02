@@ -1,8 +1,8 @@
-# Cloud Ops Multi-Agent Platform (Google ADK)
+# Cloud Ops Multi-Agent Platform — GatoFlix (Google ADK)
 
-Plataforma multiagente de operações em nuvem (**AIOps / FinOps / SRE**) construída com o **Google Agent Development Kit (ADK)**, arquitetura limpa (*Ports & Adapters*), observabilidade estruturada em JSON, métricas Prometheus, guardrails de segurança, testes automatizados de trajetória de *handoff* e integração prioritária com **APIs gratuitas**.
+Plataforma multiagente de operações em nuvem (**AIOps / FinOps / SRE**) para o ecossistema **GatoFlix**, construída com o **Google Agent Development Kit (ADK)**, arquitetura limpa (*Ports & Adapters*), observabilidade estruturada em JSON, métricas Prometheus, guardrails de segurança, testes automatizados de trajetória de *handoff* e integração prioritária com **APIs gratuitas**.
 
-> Evolução de arquitetura enterprise inspirada no protótipo didático de *handoff* entre Triagem, FinOps e Capacidade (`multiagentes-ai`), reescrita do zero para produção em larga escala sobre **Google ADK 2.x** e **Google Gemini Free Tier**.
+> Monitora e opera o ecossistema **GatoFlix**: `gatoflix-admin-catalogo` (Java 27 + Spring Boot + MySQL/HikariCP), `gatoflix-streaming-api` (Playback & HLS), `gatoflix-video-encoder` (Pipeline de Transcodificação) e `gatoflix-auth-assinaturas` (Auth & Assinaturas).
 
 ---
 
@@ -87,7 +87,7 @@ curl -s -X POST http://127.0.0.1:8080/v1/chat \
   -d '{
     "user_id": "eng-sre-01",
     "session_id": "inc-2026-001",
-    "message": "Como está o custo do serviço kube-news?"
+    "message": "Como está o custo do serviço gatoflix-admin-catalogo?"
   }'
 ```
 
@@ -102,13 +102,13 @@ Endpoints disponíveis:
 ## Sequência de Teste Multi-Turno (Handoff em Ação)
 
 Experimente enviar em uma mesma sessão:
-1. `Como está o custo do serviço kube-news?` *(Triagem → FinOps)*
+1. `Como está o custo do serviço gatoflix-admin-catalogo?` *(Triagem → FinOps)*
 2. `Quanto de recurso ocioso eu tenho na aplicação?` *(FinOps consulta ociosos e pergunta se foi planejado)*
 3. `Converta esse desperdício mensal para reais (BRL).` *(FinOps chama Frankfurter API gratuita)*
 4. `Identifique os picos de consumo de CPU e memória dessa aplicação.` *(FinOps → Capacidade SRE)*
-5. `O serviço aguenta 3x mais tráfego?` *(Capacidade projeta gargalos de HPA e banco)*
+5. `O serviço aguenta 3x mais tráfego?` *(Capacidade projeta gargalos de HPA e pool MySQL/HikariCP)*
 6. `Baseado nesses dados, quanto custam as réplicas extras e como economizar na próxima fatura?` *(Capacidade → FinOps)*
-7. `Qual o estado do error budget do kube-news e há algum incidente público no GCP agora?` *(FinOps → Confiabilidade)*
+7. `Qual o estado do error budget do gatoflix-admin-catalogo e há algum incidente público no GCP agora?` *(FinOps → Confiabilidade)*
 
 ---
 

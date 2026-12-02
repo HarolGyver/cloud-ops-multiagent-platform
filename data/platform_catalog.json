@@ -1,15 +1,17 @@
 {
   "metadata": {
+    "platform": "GatoFlix",
     "catalog_version": "2026.10",
     "currency": "USD",
     "default_rps_per_replica": 50
   },
   "projects": {
-    "kube-news": {
-      "display_name": "Kube News Portal",
-      "owner_team": "media-platform",
+    "gatoflix-admin-catalogo": {
+      "display_name": "GatoFlix — Admin do Catálogo",
+      "aliases": ["gatoflix", "admin-do-catalogo-gatoflix", "admin-catalogo"],
+      "owner_team": "gatoflix-catalog-engineering",
       "tier": "tier-1",
-      "region": "us-central1",
+      "region": "southamerica-east1",
       "rps_per_replica": 50,
       "costs": {
         "2026-08": { "compute": 410.0, "banco": 180.0, "gpu": 0.0, "rede": 45.0 },
@@ -18,7 +20,7 @@
       },
       "idle_resources": [
         {
-          "recurso": "node pool gpu-staging (2 nós)",
+          "recurso": "node pool gpu-media-preview-staging (2 nós)",
           "ambiente": "staging",
           "custo_mensal": 1240.0,
           "uso_medio_cpu": "2%",
@@ -35,7 +37,7 @@
         "conexoes_banco_max": 100
       },
       "historical_peak": {
-        "evento": "campanha de junho",
+        "evento": "ingestão em lote do catálogo de lançamentos",
         "requisicoes_por_segundo": 260,
         "replicas_usadas": 6,
         "pico_cpu": "89%",
@@ -48,20 +50,21 @@
         "p95_latency_ms": 185,
         "recent_incidents": [
           {
-            "id": "INC-2026-104",
+            "id": "GF-INC-2026-104",
             "date": "2026-10-12",
             "severity": "SEV-3",
-            "summary": "Saturação temporária de conexões no pool PostgreSQL durante picos editoriais.",
+            "summary": "Saturação temporária do pool HikariCP no MySQL (adm_videos) durante upload concorrente de mídias de vídeos.",
             "resolved": true
           }
         ]
       }
     },
-    "encontros-tech": {
-      "display_name": "Encontros Tech Hub",
-      "owner_team": "community-engineering",
+    "gatoflix-auth-assinaturas": {
+      "display_name": "GatoFlix — Auth & Assinaturas",
+      "aliases": ["auth-assinaturas", "gatoflix-auth"],
+      "owner_team": "gatoflix-identity-billing",
       "tier": "tier-2",
-      "region": "us-east1",
+      "region": "southamerica-east1",
       "rps_per_replica": 50,
       "costs": {
         "2026-08": { "compute": 220.0, "banco": 95.0, "gpu": 0.0, "rede": 20.0 },
@@ -79,7 +82,7 @@
         "conexoes_banco_max": 100
       },
       "historical_peak": {
-        "evento": "inscrições do meetup anual",
+        "evento": "campanha de novos assinantes do plano anual",
         "requisicoes_por_segundo": 90,
         "replicas_usadas": 3,
         "pico_cpu": "64%",
@@ -93,20 +96,21 @@
         "recent_incidents": []
       }
     },
-    "checkout-api": {
-      "display_name": "Core Checkout API",
-      "owner_team": "commerce-core",
+    "gatoflix-streaming-api": {
+      "display_name": "GatoFlix — Streaming & Playback API",
+      "aliases": ["streaming-api", "gatoflix-streaming", "playback-api"],
+      "owner_team": "gatoflix-playback-core",
       "tier": "tier-0",
       "region": "southamerica-east1",
       "rps_per_replica": 80,
       "costs": {
-        "2026-08": { "compute": 1820.0, "banco": 940.0, "gpu": 0.0, "rede": 210.0 },
-        "2026-09": { "compute": 1910.0, "banco": 960.0, "gpu": 0.0, "rede": 225.0 },
-        "2026-10": { "compute": 2480.0, "banco": 990.0, "gpu": 0.0, "rede": 260.0 }
+        "2026-08": { "compute": 1820.0, "banco": 940.0, "gpu": 0.0, "rede": 610.0 },
+        "2026-09": { "compute": 1910.0, "banco": 960.0, "gpu": 0.0, "rede": 645.0 },
+        "2026-10": { "compute": 2480.0, "banco": 990.0, "gpu": 0.0, "rede": 710.0 }
       },
       "idle_resources": [
         {
-          "recurso": "cluster canary-loadtest (4 nós c3-standard-8)",
+          "recurso": "cluster canary-playback-loadtest (4 nós c3-standard-8)",
           "ambiente": "qa",
           "custo_mensal": 540.0,
           "uso_medio_cpu": "4%",
@@ -123,7 +127,7 @@
         "conexoes_banco_max": 250
       },
       "historical_peak": {
-        "evento": "Black Friday 2025",
+        "evento": "estreia simultânea da série original GatoFlix",
         "requisicoes_por_segundo": 1480,
         "replicas_usadas": 16,
         "pico_cpu": "93%",
@@ -136,29 +140,30 @@
         "p95_latency_ms": 210,
         "recent_incidents": [
           {
-            "id": "INC-2026-119",
+            "id": "GF-INC-2026-119",
             "date": "2026-10-21",
             "severity": "SEV-2",
-            "summary": "Aumento de latência p95 por throttling no gateway de pagamento externo.",
+            "summary": "Aumento de latência p95 na entrega de manifests HLS durante pico noturno de audiência.",
             "resolved": true
           }
         ]
       }
     },
-    "payments-worker": {
-      "display_name": "Async Payments Worker",
-      "owner_team": "fintech-ledger",
+    "gatoflix-video-encoder": {
+      "display_name": "GatoFlix — Video Encoder Worker",
+      "aliases": ["video-encoder", "encoder-gatoflix"],
+      "owner_team": "gatoflix-media-pipeline",
       "tier": "tier-1",
       "region": "southamerica-east1",
       "rps_per_replica": 60,
       "costs": {
-        "2026-08": { "compute": 680.0, "banco": 420.0, "gpu": 0.0, "rede": 65.0 },
-        "2026-09": { "compute": 695.0, "banco": 430.0, "gpu": 0.0, "rede": 68.0 },
-        "2026-10": { "compute": 710.0, "banco": 435.0, "gpu": 0.0, "rede": 70.0 }
+        "2026-08": { "compute": 680.0, "banco": 420.0, "gpu": 310.0, "rede": 95.0 },
+        "2026-09": { "compute": 695.0, "banco": 430.0, "gpu": 320.0, "rede": 98.0 },
+        "2026-10": { "compute": 710.0, "banco": 435.0, "gpu": 330.0, "rede": 102.0 }
       },
       "idle_resources": [
         {
-          "recurso": "disco persistente ssd-backup-legado (2 TB não anexado)",
+          "recurso": "bucket/disco ssd-raw-uploads-legado (2 TB não anexado)",
           "ambiente": "production",
           "custo_mensal": 340.0,
           "uso_medio_cpu": "0%",
@@ -175,7 +180,7 @@
         "conexoes_banco_max": 180
       },
       "historical_peak": {
-        "evento": "fechamento folha mensal",
+        "evento": "re-encoding 4K do acervo de filmes e trailers",
         "requisicoes_por_segundo": 510,
         "replicas_usadas": 9,
         "pico_cpu": "79%",

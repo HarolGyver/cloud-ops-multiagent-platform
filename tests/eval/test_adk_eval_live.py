@@ -19,14 +19,14 @@ HAS_GOOGLE_KEY = bool(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
     reason="Configure GOOGLE_API_KEY (Free Tier via Google AI Studio) para executar testes live.",
 )
 async def test_live_gemini_free_tier_handoff_finops_to_capacity() -> None:
-    """Validates real Gemini Free Tier tool calling and specialist handoff."""
+    """Validates real Gemini Free Tier tool calling and specialist handoff for GatoFlix."""
     settings = Settings(APP_ENV="test", ENABLE_EXTERNAL_FREE_APIS=True)
     orchestrator = CloudOpsOrchestrator(settings=settings)
     try:
         t1 = await orchestrator.send_message(
             user_id="live-eval",
             session_id="live-sess-01",
-            message="Como está o custo do serviço kube-news?",
+            message="Como está o custo do serviço gatoflix-admin-catalogo?",
         )
         assert t1.active_agent == AGENT_FINOPS
         assert "1240" in t1.response_text or "1.240" in t1.response_text
@@ -34,7 +34,10 @@ async def test_live_gemini_free_tier_handoff_finops_to_capacity() -> None:
         t2 = await orchestrator.send_message(
             user_id="live-eval",
             session_id="live-sess-01",
-            message="Identifique os picos históricos de consumo de CPU e memória do kube-news.",
+            message=(
+                "Identifique os picos históricos de consumo de CPU e memória do "
+                "gatoflix-admin-catalogo."
+            ),
         )
         assert t2.active_agent == AGENT_CAPACITY
         assert "260" in t2.response_text

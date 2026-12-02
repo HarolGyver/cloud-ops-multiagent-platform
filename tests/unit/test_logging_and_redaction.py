@@ -47,7 +47,7 @@ def test_json_log_formatter_includes_correlation_and_redacts_extra() -> None:
         args=(),
         exc_info=None,
     )
-    record.tool_args = {"api_key": "should-never-appear", "projeto": "kube-news"}
+    record.tool_args = {"api_key": "should-never-appear", "projeto": "gatoflix-admin-catalogo"}
 
     with correlation_context(
         correlation_id="corr-12345678",
@@ -65,7 +65,7 @@ def test_json_log_formatter_includes_correlation_and_redacts_extra() -> None:
     assert payload["active_agent"] == "finops_specialist"
     assert "mysecretvalue123" not in payload["message"]
     assert payload["metadata"]["tool_args"]["api_key"] == "[REDACTED]"
-    assert payload["metadata"]["tool_args"]["projeto"] == "kube-news"
+    assert payload["metadata"]["tool_args"]["projeto"] == "gatoflix-admin-catalogo"
 
 
 @pytest.mark.unit
