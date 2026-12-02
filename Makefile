@@ -41,10 +41,10 @@ quality: lint typecheck test
 	$(RUFF) format --check src tests agents
 
 run-cli:
-	.venv/bin/cloud-ops-cli
+	PYTHONPATH=src $(PYTHON) -m cloud_ops_agents.cli
 
 run-api:
-	.venv/bin/cloud-ops-api
+	PYTHONPATH=src $(PYTHON) -c "from cloud_ops_agents.api.app import run_server; run_server()"
 
 run-adk-web:
-	$(ADK) web agents --host 127.0.0.1 --port 8000
+	PYTHONPATH=src $(ADK) web agents --host 127.0.0.1 --port 8000
