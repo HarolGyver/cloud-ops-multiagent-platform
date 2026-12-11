@@ -43,7 +43,7 @@ flowchart LR
 
 ## APIs Gratuitas Utilizadas
 
-1. **Google Gemini API (Google AI Studio — Free Tier)**: modelo padrão `gemini-2.5-flash` (configurável via `GEMINI_MODEL`). Obtenha uma chave gratuita em [Google AI Studio](https://aistudio.google.com/apikey).
+1. **Google Gemini API (Google AI Studio — Free Tier)**: modelo padrão `gemini-3.5-flash-lite` (configurável via `GEMINI_MODEL`, ex.: `gemini-3.8-flash`). Obtenha uma chave gratuita em [Google AI Studio](https://aistudio.google.com/apikey).
 2. **Frankfurter API (ECB — 100% gratuita, sem chave)**: `https://api.frankfurter.dev/v1/latest` para conversão de custos FinOps (USD → BRL, EUR, GBP, CAD, JPY), com cache TTL e fallback determinístico offline.
 3. **Google Cloud Status & GitHub Status v2 (100% gratuitas, sem chave)**: feeds públicos de incidentes consultados pelo especialista de Confiabilidade com proteção anti-SSRF, timeout estrito e fallback seguro.
 

@@ -20,7 +20,7 @@
 
 | Dimension | Default (Local / Free Tier) | Large-Scale Enterprise Production |
 | :--- | :--- | :--- |
-| **LLM** | Gemini Free Tier (`gemini-2.5-flash`) | Vertex AI (`GOOGLE_GENAI_USE_VERTEXAI=TRUE`) with Provisioned Throughput |
+| **LLM** | Gemini Free Tier (`gemini-3.5-flash-lite` / `gemini-3.8-flash`) | Vertex AI (`GOOGLE_GENAI_USE_ENTERPRISE=TRUE`) with Provisioned Throughput |
 | **Sessions** | `InMemorySessionService` | `DatabaseSessionService` (Cloud SQL PostgreSQL) or `VertexAiSessionService` |
 | **Telemetry & Billing** | `LocalCatalogProvider` (`data/platform_catalog.json`) | Custom `PlatformDataProvider` backed by BigQuery Billing + Prometheus/Cloud Monitoring |
 | **Observability** | Structured JSON logs + `/metrics` Prometheus | Export JSON logs to Cloud Logging / Datadog + OpenTelemetry traces via `opentelemetry-sdk` |

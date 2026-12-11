@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Upgraded GitHub Actions `actions/checkout` from `v4` (deprecated Node.js 20) to SHA-pinned `v7.0.1` (Node.js 24 native).
+- Upgraded `.pre-commit-config.yaml` hooks (`ruff-pre-commit` to `v0.17.7`, `mirrors-mypy` to `v2.4.1`) to match `uv.lock`.
+- Updated `Dockerfile` to `# syntax=docker/dockerfile:1` and Debian 13 (`trixie-slim`) base images.
+- Updated default `GEMINI_MODEL` to `gemini-3.5-flash-lite` and aligned `pyproject.toml` dependency lower bounds with current locked releases.
 - Migrated dependency, virtual environment, build, Docker, and GitHub Actions CI workflows from `venv + pip` to **Astral `uv`** with deterministic `uv.lock`, PEP 735 `[dependency-groups]`, `.python-version`, and `hatchling` build backend.
 
 ## [1.0.0] - 2026-12-02
