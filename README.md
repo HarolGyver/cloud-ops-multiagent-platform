@@ -51,11 +51,15 @@ flowchart LR
 
 ## Início Rápido
 
-### 1. Configurar ambiente virtual e dependências
+### 1. Instalar o `uv` e sincronizar o ambiente determinístico (`uv.lock`)
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+# Instale o uv caso ainda não tenha (https://docs.astral.sh/uv/)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Crie o .venv e instale todas as dependências travadas pelo uv.lock
+uv sync --locked
+
 cp .env.example .env
 # Edite .env e preencha GOOGLE_API_KEY (gratuita via Google AI Studio)
 ```
