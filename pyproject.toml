@@ -21,28 +21,28 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    "google-adk>=1.0.0",
-    "pydantic>=2.10.0",
-    "pydantic-settings>=2.6.0",
-    "python-dotenv>=1.0.1",
-    "httpx>=0.28.0",
-    "fastapi>=0.115.0",
-    "uvicorn>=0.32.0",
-    "aiosqlite>=0.20.0",
+    "google-adk>=2.16.0",
+    "pydantic>=2.14.0",
+    "pydantic-settings>=2.16.0",
+    "python-dotenv>=1.2.0",
+    "httpx>=0.29.0",
+    "fastapi>=0.167.0",
+    "uvicorn>=0.56.0",
+    "aiosqlite>=0.22.0",
 ]
 
 [project.optional-dependencies]
 db = [
-    "google-adk[db]>=1.0.0",
+    "google-adk[db]>=2.16.0",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.3.0",
-    "pytest-asyncio>=0.24.0",
-    "pytest-cov>=6.0.0",
-    "ruff>=0.8.0",
-    "mypy>=1.13.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "mypy>=2.4.1",
 ]
 
 [project.scripts]
